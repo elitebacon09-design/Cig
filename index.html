@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chess Indian Giants — Sidebar</title>
+<style>
+  /* Reset & Base Container */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    background: #02050c;
+    color: #f8fafc;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    min-height: 100%;
+    padding: 10px 0 42px;
+    overflow-x: hidden;
+  }
+
+  /* Main Official Bar Shell */
+  .cig-sidebar-shell {
+    position: relative;
+    overflow: hidden;
+    width: 280px;
+    max-width: 280px;
+    background: #030712;
+    color: #f8fafc;
+    padding: 16px;
+    border-radius: 20px;
+    border: 1px solid rgba(77, 184, 255, 0.28);
+    border-left: 4px solid #00f0ff;
+    box-shadow:
+      -4px 0 20px rgba(0, 240, 255, 0.45),
+      0 14px 36px rgba(0, 0, 0, 0.88),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  /* 24/7 Moving Particle Canvas Layer */
+  .cig-particle-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Keep all sidebar content above the particle layer */
+  .cig-sidebar-shell > *:not(.cig-particle-layer) {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Universal Official Bar Card with Left Neon Line */
+  .cig-lux-card {
+    background: linear-gradient(145deg, rgba(8, 17, 38, 0.88), rgba(3, 8, 20, 0.95));
+    border: 1px solid rgba(77, 184, 255, 0.22);
+    border-left: 4px solid #00f0ff;
+    border-radius: 14px;
+    padding: 15px;
+    margin-bottom: 14px;
+    box-shadow:
+      -3px 0 14px rgba(10, 132, 255, 0.4),
+      0 8px 22px rgba(0, 0, 0, 0.75),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.32s ease,
+                border-color 0.32s ease;
+  }
+
+  .cig-lux-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(0, 240, 255, 0.65);
+    border-left-color: #7fd0ff;
+    box-shadow:
+      -5px 0 22px rgba(0, 240, 255, 0.75),
+      0 12px 28px rgba(0, 0, 0, 0.82),
+      0 0 18px rgba(41, 151, 255, 0.24);
+  }
+
+  /* Top Ticker Banner */
+  .cig-ticker-card {
+    padding: 0;
+    overflow: hidden;
+    background: #030816;
+    text-align: center;
+  }
+
+  .cig-ticker-card marquee,
+  .cig-ticker-static {
+    display: block;
+    padding: 9px 0;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    line-height: 1.45;
+    text-transform: uppercase;
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.65);
+  }
+
+  /* Typography Accents */
+  .cig-accent-title {
+    background: linear-gradient(135deg, #ffffff 0%, #7fd0ff 52%, #2997ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-align: center;
+  }
+
+  .cig-eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    color: #7fd0ff;
+    text-align: center;
+    margin-bottom: 6px;
+  }
+
+  .cig-subtitle-italic {
+    font-size: 11.5px;
+    color: #9cb6db;
+    font-style: italic;
+    text-align: center;
+    margin-top: 6px;
+    letter-spacing: 0.4px;
+  }
+
+  /* Tricolour Micro-Accent */
+  .tri-pill {
+    display: inline-flex;
+    width: 24px;
+    height: 4px;
+    border-radius: 3px;
+    overflow: hidden;
+    box-shadow: 0 0 8px rgba(0, 240, 255, 0.35);
+  }
+
+  .tri-saffron { flex: 1; background: #FF9933; }
+  .tri-white { flex: 1; background: #ffffff; }
+  .tri-green { flex: 1; background: #138808; }
+
+  /* Emblem & Brand Block */
+  .cig-emblem-wrap {
+    text-align: center;
+    margin: 8px 0 6px;
+  }
+
+  .cig-sub-marquee {
+    display: block;
+    margin: 6px 0 12px;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.7px;
+    line-height: 1.45;
+    text-align: center;
+    color: #d8f0ff;
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.45);
+  }
+
+  .cig-intro-text {
+    font-size: 13px;
+    line-height: 1.65;
+    color: #cbd5e1;
+    text-align: center;
+    margin-bottom: 14px;
+    padding: 0 4px;
+  }
+
+  .cig-intro-text strong {
+    color: #7fd0ff;
+  }
+
+  /* Audio Player */
+  .cig-audio-player {
+    width: 100%;
+    height: 36px;
+    border-radius: 10px;
+    outline: none;
+    color-scheme: dark;
+    margin-top: 4px;
+  }
+
+  /* Embedded Widgets */
+  .cig-widget-frame {
+    display: block;
+    width: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    background: rgba(3, 8, 20, 0.92);
+    border: 1px solid rgba(77, 184, 255, 0.28);
+    border-left: 4px solid #00f0ff;
+    margin-bottom: 14px;
+    box-shadow: -3px 0 14px rgba(10, 132, 255, 0.35), 0 8px 20px rgba(0, 0, 0, 0.75);
+  }
+
+  .cig-widget-milestone {
+    height: 980px;
+    margin-bottom: 14px;
+  }
+
+  .cig-widget-membership {
+    height: 460px;
+  }
+
+  .cig-widget-quotes {
+    height: 270px;
+  }
+
+  /* Official Bar Buttons */
+  .cig-lux-btn {
+    display: block;
+    width: 100%;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.04);
+    color: #f8fafc;
+    padding: 10px 12px;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 1.2px;
+    text-align: center;
+    text-transform: uppercase;
+    border: 1px solid rgba(77, 184, 255, 0.22);
+    border-left: 3px solid #00f0ff;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+
+  .cig-lux-btn:hover,
+  .cig-lux-btn.copied {
+    background: linear-gradient(90deg, rgba(0, 240, 255, 0.24), rgba(41, 151, 255, 0.2));
+    border-color: #7fd0ff;
+    color: #ffffff;
+    transform: translateX(3px);
+    box-shadow: -3px 0 14px rgba(0, 240, 255, 0.65);
+  }
+
+  .cig-lux-btn-green {
+    background: rgba(19, 136, 8, 0.88);
+    border-color: rgba(74, 222, 128, 0.45);
+    border-left-color: #4ade80;
+  }
+
+  .cig-lux-btn-green:hover {
+    background: #169c0a;
+    border-color: #86efac;
+    color: #ffffff;
+    box-shadow: -3px 0 14px rgba(74, 222, 128, 0.65);
+  }
+
+  .cig-inline-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: #7fd0ff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 12.5px;
+    transition: color 0.2s ease, text-shadow 0.2s ease;
+  }
+
+  .cig-inline-link:hover {
+    color: #ffffff;
+    text-shadow: 0 0 10px #00f0ff;
+  }
+
+  /* Milestones & Rows */
+  .cig-milestone-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #e2e8f0;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .cig-milestone-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .cig-badge-done {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    color: #4ade80;
+    background: rgba(74, 222, 128, 0.12);
+    border: 1px solid rgba(74, 222, 128, 0.35);
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+
+  .cig-badge-pending {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    color: #7fd0ff;
+    background: rgba(0, 240, 255, 0.12);
+    border: 1px solid rgba(0, 240, 255, 0.35);
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+
+  .cig-spotlight-handle {
+    font-size: 18px;
+    font-weight: 800;
+    color: #ffffff;
+    text-align: center;
+    margin-bottom: 6px;
+    text-shadow: 0 0 12px rgba(0, 240, 255, 0.45);
+    overflow-wrap: anywhere;
+  }
+
+  .cig-founder-avatar {
+    display: block;
+    width: 84px;
+    height: 84px;
+    margin: 8px auto 10px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #00f0ff;
+    background: rgba(8, 17, 38, 0.92);
+    box-shadow:
+      0 0 0 3px rgba(41, 151, 255, 0.25),
+      0 0 18px rgba(0, 240, 255, 0.45);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+
+  .cig-lux-card:hover .cig-founder-avatar {
+    transform: scale(1.05);
+    border-color: #7fd0ff;
+    box-shadow:
+      0 0 0 3px rgba(0, 240, 255, 0.35),
+      0 0 24px rgba(0, 240, 255, 0.72);
+  }
+
+  .cig-card-copy {
+    font-size: 12.5px;
+    line-height: 1.58;
+    color: #cbd5e1;
+    text-align: center;
+  }
+
+  .cig-card-copy p {
+    margin-bottom: 8px;
+  }
+
+  .cig-card-copy p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Live Calendar Table */
+  .cig-cal-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    text-align: center;
+    margin-top: 10px;
+  }
+
+  .cig-cal-table th {
+    width: 14.2857%;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #7fd0ff;
+    padding-bottom: 8px;
+  }
+
+  .cig-cal-table td {
+    width: 14.2857%;
+    padding: 2px;
+  }
+
+  .cig-cal-day {
+    font-size: 11px;
+    color: #cbd5e1;
+    padding: 5px 2px;
+    border-radius: 6px;
+    cursor: default;
+    transition: all 0.2s ease;
+  }
+
+  .cig-cal-day:hover {
+    background: #00f0ff;
+    color: #030816;
+    font-weight: 800;
+    transform: scale(1.18);
+    box-shadow: 0 0 12px rgba(0, 240, 255, 0.8);
+  }
+
+  .cig-cal-day.today {
+    background: rgba(0, 240, 255, 0.24);
+    border: 1px solid #00f0ff;
+    color: #ffffff;
+    font-weight: 800;
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.55);
+  }
+
+  /* Activity & Motto */
+  .cig-activity-list {
+    font-size: 12.5px;
+    line-height: 1.85;
+    color: #cbd5e1;
+    text-align: center;
+  }
+
+  .cig-motto-quote {
+    font-size: 14px;
+    font-style: italic;
+    font-weight: 600;
+    color: #e6f6ff;
+    text-align: center;
+    text-shadow: 0 0 12px rgba(0, 240, 255, 0.5);
+  }
+
+  /* Hall of Legends */
+  .cig-legend-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    margin-bottom: 7px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(77, 184, 255, 0.14);
+    border-left: 3px solid #00f0ff;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .cig-legend-item:last-child {
+    margin-bottom: 0;
+  }
+
+  .cig-legend-item:hover {
+    transform: translateX(3px);
+    border-color: rgba(0, 240, 255, 0.5);
+    box-shadow: -3px 0 12px rgba(0, 240, 255, 0.45);
+  }
+
+  .cig-legend-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .cig-title-pill {
+    flex: none;
+    min-width: 32px;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 900;
+    padding: 3px 5px;
+    border-radius: 5px;
+    color: #030816;
+    background: #00f0ff;
+  }
+
+  .pill-emerald { background: #38d39f; }
+  .pill-cyan { background: #00f0ff; }
+  .pill-gold { background: #f0b429; }
+  .pill-bronze { background: #d98841; }
+
+  .cig-legend-name {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #f8fafc;
+    overflow-wrap: anywhere;
+  }
+
+  /* Footer */
+  .cig-lux-footer {
+    background: linear-gradient(150deg, rgba(8, 20, 48, 0.92), rgba(3, 8, 22, 0.97));
+    border: 1px solid rgba(0, 240, 255, 0.34);
+    border-left: 4px solid #00f0ff;
+    border-radius: 14px;
+    padding: 14px 12px;
+    margin-top: 6px;
+    text-align: center;
+    box-shadow:
+      -3px 0 16px rgba(0, 240, 255, 0.55),
+      0 8px 24px rgba(0, 0, 0, 0.82),
+      0 0 18px rgba(41, 151, 255, 0.24);
+  }
+
+  .cig-footer-label {
+    font-size: 9.5px;
+    font-weight: 800;
+    color: #7fd0ff;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.55);
+  }
+
+  .cig-partners-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+  }
+
+  .cig-partner-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    color: #ffffff;
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.16), rgba(41, 151, 255, 0.24));
+    border: 1px solid rgba(0, 240, 255, 0.45);
+    box-shadow:
+      0 0 10px rgba(0, 240, 255, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    text-shadow: 0 0 8px rgba(0, 240, 255, 0.65);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+  }
+
+  .cig-partner-pill:hover {
+    transform: translateY(-2px) scale(1.04);
+    border-color: #ffffff;
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.34), rgba(41, 151, 255, 0.42));
+    box-shadow:
+      0 0 16px rgba(0, 240, 255, 0.8),
+      0 0 24px rgba(41, 151, 255, 0.45);
+  }
+
+  /* Scroll to Top Tricolour Button */
+  .cig-scroll-top {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid #000080;
+    outline: none;
+    z-index: 40;
+    overflow: hidden;
+    background: #FF9933;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6), 0 0 16px rgba(0, 240, 255, 0.45);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+  }
+
+  .cig-scroll-top:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7), 0 0 24px rgba(0, 240, 255, 0.8);
+  }
+</style>
+</head>
+<body>
+
+<div class="cig-sidebar-shell" id="top">
+  <!-- 24/7 Moving Blue, Dark Blue, White & Cyan Particles -->
+  <canvas id="cig-particles" class="cig-particle-layer"></canvas>
+
+  <!-- Top Ticker Card -->
+  <div class="cig-lux-card cig-ticker-card">
+    <marquee behavior="scroll" direction="left" scrollamount="6">
+      🇮🇳 CHESS INDIAN GIANTS &bull; ⚡ NATIONAL CHESS &bull; TOURNAMENTS &bull; MATCHES &bull; COMMUNITY &bull; ♖
+    </marquee>
+  </div>
+
+  <!-- Welcome Hero Card -->
+  <div class="cig-lux-card">
+    <div class="cig-eyebrow">
+      <span class="tri-pill"><span class="tri-saffron"></span><span class="tri-white"></span><span class="tri-green"></span></span>
+      Official Club Bar
+    </div>
+    <div class="cig-accent-title" style="font-size: 21px;">Chess Indian Giants</div>
+    <div class="cig-subtitle-italic">"Where legends rise and giants stand tall."</div>
+  </div>
+
+  <!-- Emblem Card -->
+  <div class="cig-lux-card">
+    <div class="cig-eyebrow">🇮🇳 National Emblem 🇮🇳</div>
+    <div class="cig-emblem-wrap">
+      <svg width="78" height="78" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="display: inline-block;">
+        <circle cx="50" cy="50" r="46" fill="none" stroke="#FF9933" stroke-width="3" stroke-dasharray="10 10">
+          <animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="11s" repeatCount="indefinite" />
+        </circle>
+        <circle cx="50" cy="50" r="37" fill="none" stroke="#138808" stroke-width="2.4" stroke-dasharray="7 9">
+          <animateTransform attributeName="transform" type="rotate" from="360 50 50" to="0 50 50" dur="8s" repeatCount="indefinite" />
+        </circle>
+        <g>
+          <animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="18s" repeatCount="indefinite" />
+          <circle cx="50" cy="50" r="23" fill="none" stroke="#00f0ff" stroke-width="1.6" />
+          <circle cx="50" cy="50" r="3" fill="#00f0ff" />
+          <g stroke="#00f0ff" stroke-width="1" stroke-linecap="round">
+            <line x1="50" y1="50" x2="50" y2="29" transform="rotate(0 50 50)" />
+            <line x1="50" y1="50" x2="50" y2="29" transform="rotate(15 50 50)" />
+            <line x1="50" y1="50" x2="50" y2="29" transform="rotate(30 50 50)" />
+            <line x1="50" y1="50" x2="50" y2="29" transform="rotate(45 50 50)" />
+            <line x1="50" y1="50" x2="50" y2="29" transform="rotate(60 50 50)" />
+            <line x1="50" y1="50" x2="50" y2="29" transform="rotate(75 50 50)" />
+            <line x1="50" y1="50" x2="50" y2="29" transform="rotate(90 50 50)" />
+            <line x1="50" y1="50" x2="50" y2="29" transform="rotate(105 50 50)" />
+            <line x1="50" y1="50" x2="50" y2="29" transform="rotate(120 50 50)" />
+            <line x1="50" y1="50" x2="50" y2="29" transform="rotate(135 50 50)" />
+            <line x1="50" y1="50" x2="50" y2="29" transform="rotate(150 50 50)" />
+            <line x1="50" y1="50" x2="50" y2="29" transform="rotate(165 50 50)" />
+            <line x1="50" y1="50" x2="50" y2="29" transform="rotate(180 50 50)" />
+            <line x1="50" y1="50" x2="50" y2="29" transform="rotate(195 50 50)" />
+            <line x1="50" y1="50" x2="50" y2="29" transform="rotate(210 50 50)" />
+            <line x1="50" y1="50" x2="50" y2="29" transform="rotate(225 50 50)" />
+            <line x1="50" y1="50" x2="50" y2="29" transform="rotate(240 50 50)" />
+            <line x1="50" y1="50" x2="50" y2="29" transform="rotate(255 50 50)" />
+            <line x1="50" y1="50" x2="50" y2="29" transform="rotate(270 50 50)" />
+            <line x1="50" y1="50" x2="50" y2="29" transform="rotate(285 50 50)" />
+            <line x1="50" y1="50" x2="50" y2="29" transform="rotate(300 50 50)" />
+            <line x1="50" y1="50" x2="50" y2="29" transform="rotate(315 50 50)" />
+            <line x1="50" y1="50" x2="50" y2="29" transform="rotate(330 50 50)" />
+            <line x1="50" y1="50" x2="50" y2="29" transform="rotate(345 50 50)" />
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="cig-accent-title" style="font-size: 18px;">Welcome on Board</div>
+    <div class="cig-subtitle-italic">"Play with heart. Think like a giant."</div>
+  </div>
+
+  <!-- Sub-Marquee & Intro -->
+  <marquee behavior="scroll" direction="left" scrollamount="5" class="cig-sub-marquee">
+    🇮🇳 National Chess &bull; Tournaments &bull; Matches &bull; Community 🇮🇳
+  </marquee>
+  <p class="cig-intro-text">
+    Welcome to <strong>Chess Indian Giants</strong> &mdash; a national community for players of all levels. Join us for matches, tournaments, and our club chess fun!
+  </p>
+
+  <!-- Music Card -->
+  <div class="cig-lux-card">
+    <div class="cig-eyebrow">🎵 Now Playing 🎵</div>
+    <div class="cig-accent-title" style="font-size: 15px; margin-bottom: 8px;">Astro Knight</div>
+    <audio class="cig-audio-player" controls="controls">
+      <source src="https://www.dropbox.com/scl/fi/akc417ovqny2nlp6g326l/Astro-Knight-MP3.mp3?rlkey=xi0rpmkxmwj8hjpe69dz5g6l9&amp;st=fg2juij3&amp;dl=1" type="audio/mpeg" />
+    </audio>
+  </div>
+
+  <!-- Milestone Tracker Frame -->
+  <iframe class="cig-widget-frame cig-widget-milestone" src="https://victorious-red-9c2hdifi.edgeone.dev/" title="Chess Indian Giants Member Milestone Tracker" loading="lazy"></iframe>
+
+  <!-- Owner Spotlight Card -->
+  <div class="cig-lux-card">
+    <div class="cig-eyebrow">👑 Club Founder 👑</div>
+    <div id="cig-founder-username" class="cig-spotlight-handle">@Arnamate</div>
+    <img
+      id="cig-founder-avatar"
+      class="cig-founder-avatar"
+      src="https://placehold.co/120x120/081126/7fd0ff?text=CIG"
+      alt="Club Founder Avatar"
+    />
+    <div class="cig-card-copy">Founder of Chess Indian Giants &mdash; uniting players across the world.</div>
+  </div>
+
+  <!-- Chess Quotes Canvas Frame -->
+  <iframe class="cig-widget-frame cig-widget-quotes" src="https://elitebacon09-design.github.io/MESSIER-CANVAS/" title="Chess Indian Quotes Tracker" loading="lazy"></iframe>
+
+  <!-- Invite Card -->
+  <div class="cig-lux-card">
+    <div class="cig-eyebrow">📢 Recruitment 📢</div>
+    <button type="button" id="cig-invite-btn" class="cig-lux-btn">🔗 COPY INVITE LINK</button>
+    <div class="cig-subtitle-italic">Grow the army. Recruit the best.</div>
+  </div>
+
+  <!-- Most Active Member Card -->
+  <div class="cig-lux-card">
+    <div class="cig-eyebrow">🔥 Most Active Member 🔥</div>
+    <div id="cig-most-active-user" class="cig-spotlight-handle">@The_chess_solver</div>
+    <div class="cig-card-copy">Awarded to the member with the highest participation this month.</div>
+  </div>
+
+  <!-- 2025 Recap Card -->
+  <div class="cig-lux-card" style="text-align: center;">
+    <div class="cig-eyebrow">✨ Season Recap ✨</div>
+    <div class="cig-card-copy">Wanna review your 2025 recap? Do it now!</div>
+    <a href="https://www.chesswrap.me" target="_top" class="cig-inline-link">🔗 View 2025 Recap</a>
+  </div>
+
+  <!-- Rate Our Club Card -->
+  <div class="cig-lux-card" style="text-align: center;">
+    <div class="cig-eyebrow">⭐ Club Feedback ⭐</div>
+    <div class="cig-card-copy">Loved the club? Smash a rating!</div>
+    <a href="https://smartpolls.co.uk/p/S75AQ" target="_top" class="cig-inline-link">🔗 Rate Online</a>
+  </div>
+
+  <!-- Celebrations Card -->
+  <div class="cig-lux-card" style="text-align: center;">
+    <div class="cig-eyebrow">🎂 Celebrations 🎂</div>
+    <div class="cig-card-copy" style="margin-bottom: 10px;">Cheer on fellow giants and celebrate member birthdays across the club.</div>
+    <a href="https://www.chess.com/clubs/forum/view/birthday-382" target="_top" class="cig-lux-btn">View Birthdays</a>
+  </div>
+
+  <!-- Hall of Fame Card -->
+  <div class="cig-lux-card" style="text-align: center;">
+    <div class="cig-eyebrow">✨ Hall of Fame ✨</div>
+    <div class="cig-card-copy" style="margin-bottom: 10px;">Explore iconic club moments, top achievers, and memorable milestones.</div>
+    <a href="https://www.chess.com/clubs/forum/view/hall-of-fame-209" target="_top" class="cig-lux-btn">VIEW HALL OF FAME</a>
+  </div>
+
+  <!-- Rules & Regulations Card -->
+  <div class="cig-lux-card" style="text-align: center;">
+    <div class="cig-eyebrow">📘 Rules &amp; Regulations 📘</div>
+    <div class="cig-card-copy">Please review our official rules to ensure fair play and a respectful community.</div>
+    <a href="https://www.chess.com/clubs/forum/view/rules-2233" target="_top" class="cig-inline-link">🔗 View Rules &amp; Regulations</a>
+  </div>
+
+  <!-- Live Calendar Card -->
+  <div class="cig-lux-card">
+    <div id="cig-cal-month-year" class="cig-accent-title" style="font-size: 20px;"></div>
+    <div class="cig-eyebrow" style="color: #94a3b8; margin-top: 2px;">Club Calendar</div>
+    <table class="cig-cal-table">
+      <thead>
+        <tr>
+          <th>Sun</th>
+          <th>Mon</th>
+          <th>Tue</th>
+          <th>Wed</th>
+          <th>Thu</th>
+          <th>Fri</th>
+          <th>Sat</th>
+        </tr>
+      </thead>
+      <tbody id="cig-cal-body"></tbody>
+    </table>
+  </div>
+
+  <!-- Events Card -->
+  <div class="cig-lux-card" style="text-align: center;">
+    <div class="cig-eyebrow">🎉 Events 🎉</div>
+    <div class="cig-card-copy">Join our national events and represent your state!</div>
+    <a href="https://www.chess.com/clubs/events/chess-indian-giants" target="_top" class="cig-inline-link">🔗 View Current Events</a>
+  </div>
+
+  <!-- About Us Card -->
+  <div class="cig-lux-card">
+    <div class="cig-eyebrow">📜 About Us 📜</div>
+    <div class="cig-card-copy">
+      <p>Chess Indian Giants is a club inspired by the strength, discipline, and strategic brilliance of the world's greatest chess minds.</p>
+      <p>We aim to build a community of players who think boldly, play fearlessly, and rise like giants on the board.</p>
+    </div>
+  </div>
+
+  <!-- Club Activity Card -->
+  <div class="cig-lux-card">
+    <div class="cig-eyebrow">🔥 Club Activity 🔥</div>
+    <div class="cig-activity-list">
+      &bull; Daily Matches<br />
+      &bull; Weekly Tournaments<br />
+      &bull; Vote Chess Battles<br />
+      &bull; Arenas
+    </div>
+  </div>
+
+  <!-- Motto Card -->
+  <div class="cig-lux-card">
+    <div class="cig-eyebrow">🧠 Club Motto 🧠</div>
+    <div class="cig-motto-quote">&ldquo;Play with heart. Think like a giant.&rdquo;</div>
+  </div>
+
+  <!-- Partnerships Card -->
+  <div class="cig-lux-card" style="text-align: center;">
+    <div class="cig-eyebrow">🤝 Partnerships 🤝</div>
+    <div class="cig-card-copy">Connect with allied clubs and official partners growing with us.</div>
+    <a href="https://www.chess.com/clubs/forum/view/official-club-partners-cig" target="_top" class="cig-inline-link">♟️🔗 View Partnerships</a>
+  </div>
+
+  <!-- Hall of Legends Card -->
+  <div class="cig-lux-card">
+    <div id="cig-legends-heading" class="cig-eyebrow">👑 Hall of Legends (11) 👑</div>
+    <div class="cig-card-copy" style="margin-bottom: 10px;">Titled masters and elite competitors representing the club.</div>
+    <div id="cig-legends-list">
+
+    <div class="cig-legend-item">
+      <div class="cig-legend-left">
+        <span class="cig-title-pill pill-emerald">NM</span>
+        <span class="cig-legend-name">@JoaoG2004</span>
+      </div>
+      <span>🏅</span>
+    </div>
+    <div class="cig-legend-item">
+      <div class="cig-legend-left">
+        <span class="cig-title-pill pill-cyan">FM</span>
+        <span class="cig-legend-name">@Ashwin-2302</span>
+      </div>
+      <span>🎖️</span>
+    </div>
+    <div class="cig-legend-item">
+      <div class="cig-legend-left">
+        <span class="cig-title-pill pill-cyan">FM</span>
+        <span class="cig-legend-name">@TrimitziosP7</span>
+      </div>
+      <span>🎖️</span>
+    </div>
+    <div class="cig-legend-item">
+      <div class="cig-legend-left">
+        <span class="cig-title-pill pill-cyan">CM</span>
+        <span class="cig-legend-name">@Marineiguana41</span>
+      </div>
+      <span>🎖️</span>
+    </div>
+    <div class="cig-legend-item">
+      <div class="cig-legend-left">
+        <span class="cig-title-pill pill-cyan">IM</span>
+        <span class="cig-legend-name">@ChanelinmyYSL</span>
+      </div>
+      <span>🥇</span>
+    </div>
+    <div class="cig-legend-item">
+      <div class="cig-legend-left">
+        <span class="cig-title-pill pill-gold">IM</span>
+        <span class="cig-legend-name">@Khvicha_Supatashvili</span>
+      </div>
+      <span>🎖️</span>
+    </div>
+    <div class="cig-legend-item">
+      <div class="cig-legend-left">
+        <span class="cig-title-pill pill-cyan">FM</span>
+        <span class="cig-legend-name">@YifeiHu2012</span>
+      </div>
+      <span>🎖️</span>
+    </div>
+    <div class="cig-legend-item">
+      <div class="cig-legend-left">
+        <span class="cig-title-pill pill-cyan">FM</span>
+        <span class="cig-legend-name">@CoachFMbgabor</span>
+      </div>
+      <span>🎖️</span>
+    </div>
+    <div class="cig-legend-item">
+      <div class="cig-legend-left">
+        <span class="cig-title-pill pill-cyan">NM</span>
+        <span class="cig-legend-name">@vibhu11</span>
+      </div>
+      <span>🎖️</span>
+    </div>
+    <div class="cig-legend-item">
+      <div class="cig-legend-left">
+        <span class="cig-title-pill pill-bronze">CM</span>
+        <span class="cig-legend-name">@hristos03</span>
+      </div>
+      <span>⭐</span>
+    </div>
+    <div class="cig-legend-item">
+      <div class="cig-legend-left">
+        <span class="cig-title-pill pill-bronze">CM</span>
+        <span class="cig-legend-name">@atm622</span>
+      </div>
+      <span>⭐</span>
+    </div>
+    </div>
+  </div>
+
+  <!-- Advertise Card -->
+  <div class="cig-lux-card" style="text-align: center;">
+    <div class="cig-eyebrow">📢 Advertise Here 📢</div>
+    <div class="cig-card-copy" style="margin-bottom: 10px;">Promote your club, tournament, or event in our official ad thread.</div>
+    <a href="https://www.chess.com/clubs/forum/view/advertise-forum-47" target="_top" class="cig-lux-btn cig-lux-btn-green">Advertisement Forum</a>
+  </div>
+
+  <!-- Footer Contribution Card -->
+  <div class="cig-lux-footer">
+    <div class="cig-footer-label">🔥 Sidebar Contribution Partners 🔥</div>
+    <div class="cig-partners-grid">
+      <span class="cig-partner-pill">⚡ @EliteBacon09</span>
+      <span class="cig-partner-pill">⚡ @Anaygupta9</span>
+      <span class="cig-partner-pill">⚡ @Shaunak_Likes_Chess</span>
+      <span class="cig-partner-pill">⚡ @Arnamate</span>
+      <span class="cig-partner-pill">⚡ @hiyoulittle</span>
+    </div>
+  </div>
+</div>
+
+<!-- Scroll to Top Tricolour Button -->
+<button type="button" id="cig-scroll-top" class="cig-scroll-top" title="Back to top" aria-label="Back to top">
+  <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" style="display: block;">
+    <rect x="0" y="0" width="100" height="33.34" fill="#FF9933" />
+    <rect x="0" y="33.33" width="100" height="33.34" fill="#FFFFFF" />
+    <rect x="0" y="66.66" width="100" height="33.34" fill="#138808" />
+    <circle cx="50" cy="50" r="11" fill="none" stroke="#000080" stroke-width="1.4" />
+    <circle cx="50" cy="50" r="2" fill="#000080" />
+    <g stroke="#000080" stroke-width="0.8" stroke-linecap="round">
+      <line x1="50" y1="50" x2="50" y2="39.7" transform="rotate(0 50 50)" />
+      <line x1="50" y1="50" x2="50" y2="39.7" transform="rotate(15 50 50)" />
+      <line x1="50" y1="50" x2="50" y2="39.7" transform="rotate(30 50 50)" />
+      <line x1="50" y1="50" x2="50" y2="39.7" transform="rotate(45 50 50)" />
+      <line x1="50" y1="50" x2="50" y2="39.7" transform="rotate(60 50 50)" />
+      <line x1="50" y1="50" x2="50" y2="39.7" transform="rotate(75 50 50)" />
+      <line x1="50" y1="50" x2="50" y2="39.7" transform="rotate(90 50 50)" />
+      <line x1="50" y1="50" x2="50" y2="39.7" transform="rotate(105 50 50)" />
+      <line x1="50" y1="50" x2="50" y2="39.7" transform="rotate(120 50 50)" />
+      <line x1="50" y1="50" x2="50" y2="39.7" transform="rotate(135 50 50)" />
+      <line x1="50" y1="50" x2="50" y2="39.7" transform="rotate(150 50 50)" />
+      <line x1="50" y1="50" x2="50" y2="39.7" transform="rotate(165 50 50)" />
+      <line x1="50" y1="50" x2="50" y2="39.7" transform="rotate(180 50 50)" />
+      <line x1="50" y1="50" x2="50" y2="39.7" transform="rotate(195 50 50)" />
+      <line x1="50" y1="50" x2="50" y2="39.7" transform="rotate(210 50 50)" />
+      <line x1="50" y1="50" x2="50" y2="39.7" transform="rotate(225 50 50)" />
+      <line x1="50" y1="50" x2="50" y2="39.7" transform="rotate(240 50 50)" />
+      <line x1="50" y1="50" x2="50" y2="39.7" transform="rotate(255 50 50)" />
+      <line x1="50" y1="50" x2="50" y2="39.7" transform="rotate(270 50 50)" />
+      <line x1="50" y1="50" x2="50" y2="39.7" transform="rotate(285 50 50)" />
+      <line x1="50" y1="50" x2="50" y2="39.7" transform="rotate(300 50 50)" />
+      <line x1="50" y1="50" x2="50" y2="39.7" transform="rotate(315 50 50)" />
+      <line x1="50" y1="50" x2="50" y2="39.7" transform="rotate(330 50 50)" />
+      <line x1="50" y1="50" x2="50" y2="39.7" transform="rotate(345 50 50)" />
+    </g>
+  </svg>
+</button>
+
+<script>
+(function () {
+  // 24/7 Moving particles in blue, dark blue, white, and cyan
+  const canvas = document.getElementById('cig-particles');
+  const shell = document.querySelector('.cig-sidebar-shell');
+  if (canvas && shell) {
+    const ctx = canvas.getContext('2d');
+    const palette = [
+      { core: '#00f0ff', glow: 'rgba(0, 240, 255, 0.85)' },
+      { core: '#2997ff', glow: 'rgba(41, 151, 255, 0.85)' },
+      { core: '#0b2f7a', glow: 'rgba(22, 82, 204, 0.9)' },
+      { core: '#ffffff', glow: 'rgba(255, 255, 255, 0.9)' }
+    ];
+
+    let width = 0;
+    let height = 0;
+    let particles = [];
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = Math.max(1, shell.clientWidth);
+      height = Math.max(1, shell.scrollHeight);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function createParticles() {
+      const count = Math.max(85, Math.min(165, Math.floor((width * height) / 6200)));
+      particles = Array.from({ length: count }, (_, idx) => {
+        const tone = palette[idx % palette.length];
+        const depth = Math.random();
+        return {
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 0.8 + depth * 2.1,
+          vx: (0.1 + depth * 0.32) * (Math.random() > 0.25 ? 1 : -0.5),
+          vy: -(0.2 + depth * 0.58),
+          alpha: 0.32 + depth * 0.62,
+          pulseSpeed: 0.015 + Math.random() * 0.025,
+          pulsePhase: Math.random() * Math.PI * 2,
+          tone,
+          glow: depth > 0.55
+        };
+      });
+    }
+
+    function stepParticles() {
+      ctx.clearRect(0, 0, width, height);
+      ctx.save();
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.pulsePhase += p.pulseSpeed;
+
+        if (p.y < -10) {
+          p.y = height + 10;
+          p.x = Math.random() * width;
+        }
+        if (p.x > width + 10) p.x = -10;
+        if (p.x < -10) p.x = width + 10;
+
+        const twinkle = 0.65 + 0.35 * Math.sin(p.pulsePhase);
+        ctx.globalAlpha = Math.min(1, Math.max(0.12, p.alpha * twinkle));
+        if (p.glow) {
+          ctx.shadowBlur = p.r * 5.5;
+          ctx.shadowColor = p.tone.glow;
+        } else {
+          ctx.shadowBlur = 0;
+        }
+        ctx.fillStyle = p.tone.core;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+      requestAnimationFrame(stepParticles);
+    }
+
+    resizeCanvas();
+    createParticles();
+    stepParticles();
+
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      createParticles();
+    });
+  }
+
+  // Live Calendar for current month & year
+  (function renderLiveCalendar() {
+    const monthYearEl = document.getElementById('cig-cal-month-year');
+    const tbody = document.getElementById('cig-cal-body');
+    if (!monthYearEl || !tbody) return;
+
+    const monthNames = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = now.getMonth();
+    const today = now.getDate();
+
+    monthYearEl.textContent = `${monthNames[month]} ${year}`;
+
+    const firstDayIndex = new Date(year, month, 1).getDay();
+    const totalDays = new Date(year, month + 1, 0).getDate();
+
+    let html = '<tr>';
+    for (let i = 0; i < firstDayIndex; i++) {
+      html += '<td></td>';
+    }
+
+    for (let day = 1; day <= totalDays; day++) {
+      const currentCell = firstDayIndex + day - 1;
+      if (currentCell > 0 && currentCell % 7 === 0) {
+        html += '</tr><tr>';
+      }
+      const isToday = day === today ? ' today' : '';
+      html += `<td><div class="cig-cal-day${isToday}">${day}</div></td>`;
+    }
+
+    const remainingCells = (7 - ((firstDayIndex + totalDays) % 7)) % 7;
+    for (let i = 0; i < remainingCells; i++) {
+      html += '<td></td>';
+    }
+
+    html += '</tr>';
+    tbody.innerHTML = html;
+  })();
+
+  // Monthly auto-update for Most Active Member from Chess.com club API
+  const activeUserEl = document.getElementById('cig-most-active-user');
+  if (activeUserEl) {
+    const now = new Date();
+    const monthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+    const storageKey = `cig_most_active_${monthKey}`;
+
+    try {
+      const cached = localStorage.getItem(storageKey);
+      if (cached) activeUserEl.textContent = cached;
+    } catch (_) {}
+
+    fetch('https://api.chess.com/pub/club/chess-indian-giants/members')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        const groups = ['weekly', 'monthly', 'all_time'];
+        let candidate = null;
+        for (const group of groups) {
+          const list = data && Array.isArray(data[group]) ? data[group] : [];
+          if (list.length > 0) {
+            list.sort((a, b) => (b.last_online || 0) - (a.last_online || 0));
+            if (list[0] && list[0].username) {
+              candidate = `@${list[0].username}`;
+              break;
+            }
+          }
+        }
+        if (candidate) {
+          activeUserEl.textContent = candidate;
+          try {
+            localStorage.setItem(storageKey, candidate);
+          } catch (_) {}
+        }
+      })
+      .catch(() => {});
+  }
+
+  // Live Titled Players sync from Chess.com club API (GM, IM, NM, FM, CM, WCM, etc.)
+  (function syncLiveTitledPlayers() {
+    const listEl = document.getElementById('cig-legends-list');
+    const headingEl = document.getElementById('cig-legends-heading');
+    if (!listEl || !headingEl) return;
+
+    const baselinePlayers = [
+      { title: 'NM', username: 'JoaoG2004', medal: '🏅', pillClass: 'pill-emerald' },
+      { title: 'FM', username: 'Ashwin-2302', medal: '🎖️', pillClass: 'pill-cyan' },
+      { title: 'FM', username: 'TrimitziosP7', medal: '🎖️', pillClass: 'pill-cyan' },
+      { title: 'CM', username: 'Marineiguana41', medal: '🎖️', pillClass: 'pill-cyan' },
+      { title: 'IM', username: 'ChanelinmyYSL', medal: '🥇', pillClass: 'pill-cyan' },
+      { title: 'IM', username: 'Khvicha_Supatashvili', medal: '🎖️', pillClass: 'pill-gold' },
+      { title: 'FM', username: 'YifeiHu2012', medal: '🎖️', pillClass: 'pill-cyan' },
+      { title: 'FM', username: 'CoachFMbgabor', medal: '🎖️', pillClass: 'pill-cyan' },
+      { title: 'NM', username: 'vibhu11', medal: '🎖️', pillClass: 'pill-cyan' },
+      { title: 'CM', username: 'hristos03', medal: '⭐', pillClass: 'pill-bronze' },
+      { title: 'CM', username: 'atm622', medal: '⭐', pillClass: 'pill-bronze' }
+    ];
+
+    const cacheKey = 'cig_live_titled_players_v1';
+
+    function getPillClass(titleCode) {
+      const upper = String(titleCode || '').toUpperCase();
+      if (upper.includes('GM') || upper === 'IM' || upper === 'WIM') return 'pill-gold';
+      if (upper === 'NM' || upper === 'WNM') return 'pill-emerald';
+      if (upper.includes('CM')) return 'pill-bronze';
+      return 'pill-cyan';
+    }
+
+    function getMedal(titleCode) {
+      const upper = String(titleCode || '').toUpperCase();
+      if (upper === 'GM' || upper === 'WGM') return '🏆';
+      if (upper === 'IM' || upper === 'WIM') return '🥇';
+      if (upper === 'FM' || upper === 'WFM') return '🎖️';
+      if (upper === 'NM' || upper === 'WNM') return '🏅';
+      return '⭐';
+    }
+
+    function renderPlayers(players) {
+      headingEl.textContent = `👑 Hall of Legends (${players.length}) 👑`;
+      listEl.innerHTML = players
+        .map((p) => {
+          const cleanTitle = String(p.title || '').toUpperCase();
+          const pillClass = p.pillClass || getPillClass(cleanTitle);
+          const medal = p.medal || getMedal(cleanTitle);
+          return `
+            <div class="cig-legend-item">
+              <div class="cig-legend-left">
+                <span class="cig-title-pill ${pillClass}">${cleanTitle}</span>
+                <span class="cig-legend-name">@${p.username}</span>
+              </div>
+              <span>${medal}</span>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+      if (Array.isArray(saved) && saved.length > 0) {
+        renderPlayers(saved);
+      }
+    } catch (_) {}
+
+    fetch('https://api.chess.com/pub/club/chess-indian-giants/members')
+      .then((res) => (res.ok ? res.json() : null))
+      .then(async (clubData) => {
+        if (!clubData) return;
+
+        const memberMap = new Map();
+        for (const group of ['weekly', 'monthly', 'all_time']) {
+          const arr = Array.isArray(clubData[group]) ? clubData[group] : [];
+          for (const entry of arr) {
+            const uname = typeof entry === 'string' ? entry : entry && entry.username;
+            if (uname) {
+              const lower = uname.toLowerCase();
+              if (!memberMap.has(lower)) {
+                memberMap.set(lower, uname);
+              }
+            }
+          }
+        }
+
+        const usernames = Array.from(memberMap.values());
+        if (!usernames.length) return;
+
+        const discovered = [];
+        const batchSize = 12;
+
+        for (let i = 0; i < usernames.length; i += batchSize) {
+          const slice = usernames.slice(i, i + batchSize);
+          const results = await Promise.all(
+            slice.map((uname) =>
+              fetch(`https://api.chess.com/pub/player/${encodeURIComponent(uname)}`)
+                .then((r) => (r.ok ? r.json() : null))
+                .catch(() => null)
+            )
+          );
+
+          for (const profile of results) {
+            if (profile && profile.title && profile.username) {
+              discovered.push({
+                title: String(profile.title).toUpperCase(),
+                username: profile.username,
+                medal: getMedal(profile.title),
+                pillClass: getPillClass(profile.title)
+              });
+            }
+          }
+        }
+
+        const mergedByUser = new Map();
+        for (const base of baselinePlayers) {
+          mergedByUser.set(base.username.toLowerCase(), base);
+        }
+        for (const live of discovered) {
+          const key = live.username.toLowerCase();
+          const existing = mergedByUser.get(key);
+          mergedByUser.set(key, {
+            title: live.title,
+            username: live.username,
+            medal: existing ? existing.medal : live.medal,
+            pillClass: existing ? existing.pillClass : live.pillClass
+          });
+        }
+
+        const finalList = Array.from(mergedByUser.values());
+        if (finalList.length > 0) {
+          renderPlayers(finalList);
+          try {
+            localStorage.setItem(cacheKey, JSON.stringify(finalList));
+          } catch (_) {}
+        }
+      })
+      .catch(() => {});
+  })();
+
+  // Live Club Founder username & profile picture sync from Chess.com API
+  (function syncLiveFounder() {
+    const founderUserEl = document.getElementById('cig-founder-username');
+    const founderAvatarEl = document.getElementById('cig-founder-avatar');
+    if (!founderUserEl || !founderAvatarEl) return;
+
+    const targetUsername = 'arnamate';
+    const fallbackAvatar = 'https://placehold.co/120x120/081126/7fd0ff?text=CIG';
+    const founderCacheKey = 'cig_live_founder_arnamate_v1';
+
+    function applyFounderState(username, avatarUrl) {
+      const cleanName = String(username || targetUsername).replace(/^@+/, '').trim() || targetUsername;
+      founderUserEl.textContent = `@${cleanName}`;
+      founderAvatarEl.alt = `@${cleanName} profile picture`;
+      founderAvatarEl.src = avatarUrl || fallbackAvatar;
+    }
+
+    founderAvatarEl.addEventListener('error', () => {
+      if (founderAvatarEl.src !== fallbackAvatar) {
+        founderAvatarEl.src = fallbackAvatar;
+      }
+    });
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(founderCacheKey) || 'null');
+      if (saved && saved.username) {
+        applyFounderState(saved.username, saved.avatar);
+      }
+    } catch (_) {}
+
+    fetch(`https://api.chess.com/pub/player/${encodeURIComponent(targetUsername)}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((profileData) => {
+        if (!profileData) return;
+
+        const liveUsername =
+          typeof profileData.username === 'string' && profileData.username.trim()
+            ? profileData.username.trim()
+            : targetUsername;
+        const liveAvatar =
+          typeof profileData.avatar === 'string' && profileData.avatar.trim()
+            ? profileData.avatar.trim()
+            : fallbackAvatar;
+
+        applyFounderState(liveUsername, liveAvatar);
+
+        try {
+          localStorage.setItem(
+            founderCacheKey,
+            JSON.stringify({ username: liveUsername, avatar: liveAvatar })
+          );
+        } catch (_) {}
+      })
+      .catch(() => {});
+  })();
+
+  // Copy Invite Link
+  const inviteBtn = document.getElementById('cig-invite-btn');
+  const inviteUrl = 'https://www.chess.com/club/chess-indian-giants/join?utm_campaign=club_invite_link&utm_source=chesscom&utm_medium=copy';
+
+  function copyClubInviteLink(text) {
+    return new Promise((resolve, reject) => {
+      try {
+        // Fallback textarea + execCommand works reliably in sandboxed/cross-origin iframes
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'fixed';
+        temp.style.top = '0';
+        temp.style.left = '-9999px';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.focus();
+        temp.select();
+        temp.setSelectionRange(0, temp.value.length);
+        const execOk = document.execCommand('copy');
+        document.body.removeChild(temp);
+
+        if (execOk) {
+          resolve(true);
+          return;
+        }
+      } catch (_) {}
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(() => resolve(true)).catch(reject);
+      } else {
+        reject(new Error('Clipboard unavailable'));
+      }
+    });
+  }
+
+  if (inviteBtn) {
+    let resetTimer = null;
+    inviteBtn.addEventListener('click', (event) => {
+      event.preventDefault();
+      copyClubInviteLink(inviteUrl)
+        .then(() => {
+          inviteBtn.textContent = '✅ LINK COPIED!';
+          inviteBtn.classList.add('copied');
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(() => {
+            inviteBtn.textContent = '🔗 COPY INVITE LINK';
+            inviteBtn.classList.remove('copied');
+          }, 2200);
+        })
+        .catch(() => {
+          inviteBtn.textContent = '⚠️ COPY FAILED — RETRY';
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(() => {
+            inviteBtn.textContent = '🔗 COPY INVITE LINK';
+          }, 2200);
+        });
+    });
+  }
+
+  // Smooth Scroll to Top
+  const scrollTopBtn = document.getElementById('cig-scroll-top');
+  if (scrollTopBtn) {
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    });
+  }
+})();
+</script>
+</body>
+</html>
